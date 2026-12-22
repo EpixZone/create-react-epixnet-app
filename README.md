@@ -85,7 +85,7 @@ See the generated project's README for how to write a xite with it.
 ## Files in this repository
 
 - `create-react-epixnet-app.sh`: the generator.
-- `js/epixframe.esm.js` comes from [EpixFrame commit `0f168e2`](https://github.com/EpixZone/epixframe/blob/0f168e201b9d46525aa7f4aa47e9a15e69cb0ad8/dist/epixframe.esm.js).
+- `js/epixframe.esm.js` comes from [EpixFrame commit `9e82a08`](https://github.com/EpixZone/epixframe/blob/9e82a08502a3f24e19a7e40854f522626d48d66d/dist/epixframe.esm.js).
   This build includes the wrapper origin checks added after the 1.1.1 release.
   Replace this file to update the copy new projects get.
 - `js/useEpixFrame.js`: the React helpers.
