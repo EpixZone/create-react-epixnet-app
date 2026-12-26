@@ -86,6 +86,28 @@ await setStorage({ ...prefs, theme: 'dark' });
 The example components in `src/components/` show user status, xite
 statistics and a few API calls.
 
+If your Xite indexes a `message` table, subscribe while its view is mounted.
+The watch catches up on reconnect and when the tab becomes visible again.
+
+```jsx
+import { useEffect, useState } from 'react';
+import { getEpixFrame, useEpixFrame } from './epixnet/useEpixFrame.js';
+
+function Messages() {
+  const { connected } = useEpixFrame();
+  const [rows, setRows] = useState([]);
+  useEffect(() => {
+    if (!connected) return;
+    const watch = getEpixFrame().watchDbQuery(
+      'SELECT message_id, body FROM message ORDER BY added DESC LIMIT 5',
+      setRows
+    );
+    return () => watch.unsubscribe();
+  }, [connected]);
+  return <ul>{rows.map(row => <li key={row.message_id}>{row.body}</li>)}</ul>;
+}
+```
+
 ## Sharing the source
 
 ```bash
